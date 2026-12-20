@@ -1,0 +1,279 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "Korea Tools input",
+    "description": "Pick one task, fill in the fields it needs, and run. Only the fields used by the selected task are applied; the other sections are ignored.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "task": {
+            "title": "Task",
+            "type": "string",
+            "description": "What to run. deadlines = upcoming Korean grants/contests; deadline_digest = weekly/monthly deadline digest; benefit_match = grants & benefits matched to a profile; net_salary = Korean monthly take-home pay (single or batch); income_tax = year-end settlement or comprehensive income tax; car_tax = annual Korean automobile tax.",
+            "editor": "select",
+            "default": "deadlines",
+            "enum": [
+                "deadlines",
+                "deadline_digest",
+                "benefit_match",
+                "net_salary",
+                "income_tax",
+                "car_tax"
+            ],
+            "enumTitles": [
+                "Deadlines — Korean grants, contests & benefits",
+                "Deadline digest — grouped by urgency",
+                "Benefit match — grants for a profile",
+                "Net salary — monthly take-home pay (single or batch)",
+                "Income tax — year-end settlement or comprehensive tax",
+                "Car tax — annual automobile tax"
+            ],
+            "sectionCaption": "1. Task",
+            "sectionDescription": "Choose the task to run. Sections 2 and 3 apply only to the tasks that use them."
+        },
+        "keyword": {
+            "title": "Keyword",
+            "type": "string",
+            "description": "Filter by a keyword found in the title, organizer or eligibility text (e.g. 장학금, AI, cloud). Optional. Used by deadlines and deadline_digest.",
+            "editor": "textfield",
+            "prefill": "장학금"
+        },
+        "category": {
+            "title": "Category",
+            "type": "string",
+            "description": "Filter by category, e.g. grants, research, ai-credits, cloud, dev-tools, oss, credits. Optional. Used by deadlines.",
+            "editor": "textfield",
+            "prefill": "grants",
+            "sectionCaption": "2. Deadlines & benefit matching",
+            "sectionDescription": "Used when task is deadlines, deadline_digest or benefit_match."
+        },
+        "within_days": {
+            "title": "Closing within (days)",
+            "type": "integer",
+            "description": "Only items closing within N days from today (Asia/Seoul), 0-365. When set, rolling items without a deadline are excluded. Optional. Used by deadlines and benefit_match.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 365,
+            "prefill": 60,
+            "unit": "days"
+        },
+        "include_rolling": {
+            "title": "Include rolling (no deadline)",
+            "type": "boolean",
+            "description": "Include items without a deadline. Default true. Ignored when within_days is set. Used by deadlines.",
+            "editor": "checkbox",
+            "default": true
+        },
+        "limit": {
+            "title": "Max results",
+            "type": "integer",
+            "description": "Maximum number of rows to return: 1-50 for deadlines (default 20), 1-30 for benefit_match (default 10).",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 20
+        },
+        "days": {
+            "title": "Digest period (days)",
+            "type": "integer",
+            "description": "Look-ahead window for the deadline digest, 1-90. Default 30. Used by deadline_digest.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 90,
+            "default": 30,
+            "unit": "days"
+        },
+        "limit_per_bucket": {
+            "title": "Digest items per bucket",
+            "type": "integer",
+            "description": "Maximum items listed per urgency bucket, 1-20. Default 5. Used by deadline_digest.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+        },
+        "profile": {
+            "title": "Profile",
+            "type": "string",
+            "description": "Applicant status, e.g. 대학원생, 대학생, 개발자, 창업자, 청년, 소상공인, 연구자, student, developer, founder. Optional. Used by benefit_match.",
+            "editor": "textfield",
+            "prefill": "대학원생"
+        },
+        "interests": {
+            "title": "Interests",
+            "type": "array",
+            "description": "Interest keywords, e.g. [\"AI\", \"장학금\", \"클라우드\"]. Optional. Used by benefit_match.",
+            "editor": "json",
+            "items": {
+                "type": "string"
+            },
+            "prefill": [
+                "AI",
+                "장학금"
+            ]
+        },
+        "age": {
+            "title": "Age",
+            "type": "integer",
+            "description": "Age in years, 0-150. Optional. Used by benefit_match to compare with age conditions in eligibility text.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 150,
+            "prefill": 26
+        },
+        "monthly_gross_krw": {
+            "title": "Monthly gross salary (KRW)",
+            "type": "number",
+            "description": "Monthly gross pay in Korean won. Required for net_salary when salary_batch is not set.",
+            "editor": "number",
+            "minimum": 0,
+            "prefill": 4000000,
+            "unit": "KRW",
+            "sectionCaption": "3. Salary & tax calculators",
+            "sectionDescription": "Used when task is net_salary, income_tax or car_tax. Amounts are in Korean won (KRW)."
+        },
+        "dependents": {
+            "title": "Dependents (including yourself)",
+            "type": "integer",
+            "description": "Number of dependents including yourself, default 1. Used by net_salary and income_tax (year_end).",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 20,
+            "prefill": 1
+        },
+        "tax_free_meal_krw": {
+            "title": "Tax-free meal allowance (KRW/month)",
+            "type": "number",
+            "description": "Monthly tax-free meal allowance, 0-200000. Default 0. Used by net_salary.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 200000,
+            "prefill": 200000,
+            "unit": "KRW"
+        },
+        "label": {
+            "title": "Row label",
+            "type": "string",
+            "description": "Optional label copied to the output row (e.g. an employee code) for single net_salary runs.",
+            "editor": "textfield",
+            "prefill": "Sample employee"
+        },
+        "salary_batch": {
+            "title": "Salary batch (optional)",
+            "type": "array",
+            "description": "For task = net_salary: a list of rows to calculate instead of monthly_gross_krw. Each row needs monthly_gross_krw and may include label, dependents and tax_free_meal_krw. Up to 500 rows.",
+            "editor": "json",
+            "items": {
+                "type": "object"
+            },
+            "prefill": [
+                {
+                    "label": "Junior",
+                    "monthly_gross_krw": 3200000,
+                    "dependents": 1,
+                    "tax_free_meal_krw": 200000
+                },
+                {
+                    "label": "Senior",
+                    "monthly_gross_krw": 7000000,
+                    "dependents": 2,
+                    "tax_free_meal_krw": 200000
+                }
+            ]
+        },
+        "income_tax_mode": {
+            "title": "Income tax mode",
+            "type": "string",
+            "description": "year_end = year-end settlement estimate from annual gross salary; comprehensive = comprehensive income tax from taxable income (after deductions). Used by income_tax.",
+            "editor": "select",
+            "enum": [
+                "year_end",
+                "comprehensive"
+            ],
+            "enumTitles": [
+                "year_end — year-end settlement (총급여 기준)",
+                "comprehensive — comprehensive income tax (과세표준 기준)"
+            ],
+            "prefill": "year_end"
+        },
+        "annual_gross_krw": {
+            "title": "Annual gross salary (KRW)",
+            "type": "number",
+            "description": "Annual gross salary in Korean won. Required for income_tax when income_tax_mode = year_end.",
+            "editor": "number",
+            "minimum": 0,
+            "prefill": 60000000,
+            "unit": "KRW"
+        },
+        "taxable_income_krw": {
+            "title": "Taxable income (KRW)",
+            "type": "number",
+            "description": "Tax base after deductions — not total income or salary. Required for income_tax when income_tax_mode = comprehensive.",
+            "editor": "number",
+            "minimum": 0,
+            "prefill": 40000000,
+            "unit": "KRW"
+        },
+        "tax_credit_krw": {
+            "title": "Tax credits & reductions (KRW)",
+            "type": "number",
+            "description": "Total tax credits and reductions, default 0. Used by income_tax (comprehensive).",
+            "editor": "number",
+            "minimum": 0,
+            "prefill": 0,
+            "unit": "KRW"
+        },
+        "prepaid_tax_krw": {
+            "title": "Prepaid tax (KRW)",
+            "type": "number",
+            "description": "Tax already withheld or prepaid. Optional: if omitted, balance_krw is returned as null instead of assuming zero. Used by income_tax.",
+            "editor": "number",
+            "minimum": 0,
+            "prefill": 3000000,
+            "unit": "KRW"
+        },
+        "vehicle_type": {
+            "title": "Vehicle type",
+            "type": "string",
+            "description": "ice = internal combustion engine car (default), ev = electric or hydrogen car (flat annual rate). Used by car_tax.",
+            "editor": "select",
+            "enum": [
+                "ice",
+                "ev"
+            ],
+            "enumTitles": [
+                "ice — gasoline / diesel / LPG",
+                "ev — electric / hydrogen"
+            ],
+            "default": "ice"
+        },
+        "displacement_cc": {
+            "title": "Engine displacement (cc)",
+            "type": "number",
+            "description": "Engine displacement in cc. Required for car_tax when vehicle_type = ice.",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 20000,
+            "prefill": 1598,
+            "unit": "cc"
+        },
+        "first_registered_year": {
+            "title": "First registration year",
+            "type": "integer",
+            "description": "Year the car was first registered, e.g. 2020. Optional; used for the vehicle-age reduction. Used by car_tax.",
+            "editor": "number",
+            "minimum": 1900,
+            "maximum": 2100,
+            "prefill": 2020
+        },
+        "basis_year": {
+            "title": "Basis year",
+            "type": "integer",
+            "description": "Tax basis year, default 2026. Used by car_tax.",
+            "editor": "number",
+            "minimum": 2000,
+            "maximum": 2100,
+            "prefill": 2026
+        }
+    },
+    "additionalProperties": false
+}

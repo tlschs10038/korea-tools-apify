@@ -1,0 +1,13 @@
+.git
+.gitignore
+storage
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+tests
+*.md
+!README.md
+pricing-and-publish-ko.md

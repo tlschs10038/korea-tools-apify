@@ -1,0 +1,22 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "korea-tools",
+    "title": "Korea Tools — Grant Deadlines & Salary/Tax Calculators",
+    "description": "Korean grant, contest and scholarship deadlines with eligibility matching, plus 2026 net salary (take-home pay), income tax and automobile tax calculators. Curated data and calculations only — no scraping of third-party websites.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-start",
+        "generatedBy": "Pickle agent"
+    },
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 512,
+    "defaultMemoryMbytes": 256,
+    "inputSchema": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

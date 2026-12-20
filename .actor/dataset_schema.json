@@ -1,0 +1,461 @@
+{
+    "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification": 1,
+    "fields": {
+        "type": "object",
+        "properties": {
+            "kind": {
+                "type": "string",
+                "description": "Row type: deadline, benefit_match, deadline_digest, net_salary, income_tax or car_tax."
+            },
+            "as_of": {
+                "type": "string",
+                "description": "Date the answer was computed, Asia/Seoul (YYYY-MM-DD)."
+            },
+            "title": {
+                "type": "string",
+                "description": "Title of the grant, contest or benefit."
+            },
+            "organizer": {
+                "type": "string",
+                "description": "Organizer of the grant, contest or benefit."
+            },
+            "category": {
+                "type": "string",
+                "description": "Category of the item, e.g. grants, research, ai-credits, cloud, dev-tools, oss, credits."
+            },
+            "deadline": {
+                "type": ["string", "null"],
+                "description": "Application deadline in YYYY-MM-DD (Asia/Seoul), or null for rolling items."
+            },
+            "days_left": {
+                "type": ["integer", "null"],
+                "description": "Days remaining until the deadline from as_of; null for rolling items."
+            },
+            "amount": {
+                "type": "string",
+                "description": "Prize, grant amount or benefit value as stated by the organizer."
+            },
+            "eligibility": {
+                "type": "string",
+                "description": "Eligibility text for the item."
+            },
+            "url": {
+                "type": "string",
+                "description": "Original source link to verify the deadline and eligibility."
+            },
+            "verified_at": {
+                "type": ["string", "null"],
+                "description": "Date the item was last verified against its source."
+            },
+            "match_score": {
+                "type": "integer",
+                "description": "Keyword match score from benefit matching."
+            },
+            "matched_terms": {
+                "type": "array",
+                "description": "Terms matched between the profile/interests and the item."
+            },
+            "age_note": {
+                "type": ["string", "null"],
+                "description": "Age-condition note from benefit matching, if any."
+            },
+            "profile": {
+                "type": ["string", "null"],
+                "description": "Profile passed to benefit matching."
+            },
+            "interests": {
+                "type": "array",
+                "description": "Interests passed to benefit matching."
+            },
+            "age": {
+                "type": ["integer", "null"],
+                "description": "Age passed to benefit matching."
+            },
+            "label": {
+                "type": ["string", "null"],
+                "description": "Row label supplied in salary_batch or label input."
+            },
+            "basis_year": {
+                "type": "integer",
+                "description": "Tax or benefit basis year (2026)."
+            },
+            "monthly_gross_krw": {
+                "type": "number",
+                "description": "Monthly gross salary in KRW."
+            },
+            "dependents": {
+                "type": "integer",
+                "description": "Number of dependents including yourself."
+            },
+            "tax_free_meal_krw": {
+                "type": "number",
+                "description": "Monthly tax-free meal allowance in KRW."
+            },
+            "taxable_monthly_krw": {
+                "type": "number",
+                "description": "Monthly gross minus tax-free meal allowance, in KRW."
+            },
+            "pension_krw": {
+                "type": "number",
+                "description": "Monthly national pension contribution (employee share), KRW."
+            },
+            "health_krw": {
+                "type": "number",
+                "description": "Monthly national health insurance contribution (employee share), KRW."
+            },
+            "long_term_care_krw": {
+                "type": "number",
+                "description": "Monthly long-term care insurance contribution, KRW."
+            },
+            "employment_krw": {
+                "type": "number",
+                "description": "Monthly employment insurance contribution, KRW."
+            },
+            "insurance_total_krw": {
+                "type": "number",
+                "description": "Monthly total of the four insurance contributions, KRW."
+            },
+            "income_tax_monthly_krw": {
+                "type": "number",
+                "description": "Monthly income tax withholding estimate, KRW."
+            },
+            "local_tax_monthly_krw": {
+                "type": "number",
+                "description": "Monthly local income tax estimate, KRW."
+            },
+            "total_deduction_monthly_krw": {
+                "type": "number",
+                "description": "Monthly total deductions (insurance + income tax + local tax), KRW."
+            },
+            "net_monthly_krw": {
+                "type": "number",
+                "description": "Estimated monthly take-home pay, KRW."
+            },
+            "net_annual_krw": {
+                "type": "number",
+                "description": "net_monthly_krw multiplied by 12, KRW."
+            },
+            "mode": {
+                "type": "string",
+                "description": "Income tax mode: year_end or comprehensive."
+            },
+            "annual_gross_krw": {
+                "type": "number",
+                "description": "Annual gross salary, KRW."
+            },
+            "tax_base_krw": {
+                "type": "number",
+                "description": "Year-end settlement tax base, KRW."
+            },
+            "calculated_tax_krw": {
+                "type": "number",
+                "description": "Calculated income tax before credits, KRW."
+            },
+            "wage_tax_credit_krw": {
+                "type": "number",
+                "description": "Wage income tax credit, KRW."
+            },
+            "determined_tax_krw": {
+                "type": "number",
+                "description": "Determined income tax after credits, KRW."
+            },
+            "taxable_income_krw": {
+                "type": "number",
+                "description": "Taxable income (tax base after deductions), KRW."
+            },
+            "tax_credit_krw": {
+                "type": "number",
+                "description": "Tax credits and reductions applied, KRW."
+            },
+            "local_tax_krw": {
+                "type": "number",
+                "description": "Local income tax (10% of income tax), KRW."
+            },
+            "total_tax_krw": {
+                "type": "number",
+                "description": "Income tax plus local income tax, KRW."
+            },
+            "prepaid_tax_krw": {
+                "type": ["number", "null"],
+                "description": "Tax already prepaid or withheld, KRW; null when not supplied."
+            },
+            "balance_krw": {
+                "type": ["number", "null"],
+                "description": "Balance due (positive) or refund (negative), KRW; null when prepaid_tax_krw was not supplied."
+            },
+            "balance_meaning": {
+                "type": "string",
+                "description": "Plain-language meaning of balance_krw."
+            },
+            "vehicle_type": {
+                "type": "string",
+                "description": "Vehicle type: ice or ev."
+            },
+            "displacement_cc": {
+                "type": "number",
+                "description": "Engine displacement in cc."
+            },
+            "first_registered_year": {
+                "type": ["integer", "null"],
+                "description": "Year the car was first registered."
+            },
+            "vehicle_age_years": {
+                "type": "integer",
+                "description": "Vehicle age in years used for the age-based reduction."
+            },
+            "rate_per_cc_krw": {
+                "type": "number",
+                "description": "Tax rate per cc for the displacement bracket, KRW."
+            },
+            "age_discount_rate": {
+                "type": "number",
+                "description": "Age-based discount rate (0-0.5)."
+            },
+            "base_tax_krw": {
+                "type": "number",
+                "description": "Annual automobile tax before local education tax, KRW."
+            },
+            "local_education_tax_krw": {
+                "type": "number",
+                "description": "Local education tax (30%), KRW."
+            },
+            "annual_total_krw": {
+                "type": "number",
+                "description": "Total annual automobile tax, KRW."
+            },
+            "installment_each_krw": {
+                "type": "number",
+                "description": "Each of the two installments (June and December), KRW."
+            },
+            "january_prepay_krw": {
+                "type": "number",
+                "description": "Total when paid in full in January with the prepayment discount, KRW."
+            },
+            "january_prepay_discount_krw": {
+                "type": "number",
+                "description": "Discount amount for paying in full in January, KRW."
+            },
+            "source_page": {
+                "type": "string",
+                "description": "Related Korea Tools calculator page."
+            },
+            "timezone": {
+                "type": "string",
+                "description": "Timezone used for date calculations."
+            },
+            "feed_last_verified": {
+                "type": "string",
+                "description": "Date the deadline feed was last verified."
+            },
+            "period_days": {
+                "type": "integer",
+                "description": "Digest look-ahead window in days."
+            },
+            "total": {
+                "type": "integer",
+                "description": "Total number of items in the deadline feed."
+            },
+            "closing_within_7d": {
+                "type": "object",
+                "description": "Digest bucket: items closing within 7 days (count and items)."
+            },
+            "closing_8_to_14d": {
+                "type": "object",
+                "description": "Digest bucket: items closing in 8 to 14 days (count and items)."
+            },
+            "closing_15_to_30d": {
+                "type": "object",
+                "description": "Digest bucket: items closing in 15 to 30 days (count and items)."
+            },
+            "rolling_no_deadline": {
+                "type": "object",
+                "description": "Digest bucket: rolling items without a deadline (count and items)."
+            },
+            "warnings": {
+                "type": "array",
+                "description": "Warnings about assumptions or missing inputs."
+            },
+            "note": {
+                "type": "string",
+                "description": "Disclaimer or note attached to the result."
+            },
+            "next_action": {
+                "type": "string",
+                "description": "Suggested next step."
+            }
+        }
+    },
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "description": "Key columns for any task.",
+            "transformation": {
+                "fields": [
+                    "kind",
+                    "title",
+                    "organizer",
+                    "category",
+                    "deadline",
+                    "days_left",
+                    "amount",
+                    "match_score",
+                    "label",
+                    "monthly_gross_krw",
+                    "net_monthly_krw",
+                    "total_tax_krw",
+                    "annual_total_krw",
+                    "url"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "kind": { "label": "Kind", "format": "text" },
+                    "title": { "label": "Title", "format": "text" },
+                    "organizer": { "label": "Organizer", "format": "text" },
+                    "category": { "label": "Category", "format": "text" },
+                    "deadline": { "label": "Deadline", "format": "text" },
+                    "days_left": { "label": "Days left", "format": "number" },
+                    "amount": { "label": "Amount", "format": "text" },
+                    "match_score": { "label": "Match score", "format": "number" },
+                    "label": { "label": "Label", "format": "text" },
+                    "monthly_gross_krw": { "label": "Gross/mo (KRW)", "format": "number" },
+                    "net_monthly_krw": { "label": "Net/mo (KRW)", "format": "number" },
+                    "total_tax_krw": { "label": "Total tax (KRW)", "format": "number" },
+                    "annual_total_krw": { "label": "Car tax/yr (KRW)", "format": "number" },
+                    "url": { "label": "Source", "format": "link" }
+                }
+            }
+        },
+        "deadlines": {
+            "title": "Deadlines & benefits",
+            "description": "Grant, contest and benefit rows.",
+            "transformation": {
+                "fields": [
+                    "kind",
+                    "title",
+                    "organizer",
+                    "category",
+                    "deadline",
+                    "days_left",
+                    "amount",
+                    "eligibility",
+                    "match_score",
+                    "matched_terms",
+                    "url",
+                    "verified_at"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "kind": { "label": "Kind", "format": "text" },
+                    "title": { "label": "Title", "format": "text" },
+                    "organizer": { "label": "Organizer", "format": "text" },
+                    "category": { "label": "Category", "format": "text" },
+                    "deadline": { "label": "Deadline", "format": "text" },
+                    "days_left": { "label": "Days left", "format": "number" },
+                    "amount": { "label": "Amount", "format": "text" },
+                    "eligibility": { "label": "Eligibility", "format": "text" },
+                    "match_score": { "label": "Match score", "format": "number" },
+                    "matched_terms": { "label": "Matched terms", "format": "array" },
+                    "url": { "label": "Source", "format": "link" },
+                    "verified_at": { "label": "Verified", "format": "text" }
+                }
+            }
+        },
+        "calculators": {
+            "title": "Salary & tax results",
+            "description": "Net salary, income tax and car tax rows.",
+            "transformation": {
+                "fields": [
+                    "kind",
+                    "label",
+                    "monthly_gross_krw",
+                    "dependents",
+                    "tax_free_meal_krw",
+                    "pension_krw",
+                    "health_krw",
+                    "long_term_care_krw",
+                    "employment_krw",
+                    "insurance_total_krw",
+                    "income_tax_monthly_krw",
+                    "local_tax_monthly_krw",
+                    "total_deduction_monthly_krw",
+                    "net_monthly_krw",
+                    "net_annual_krw",
+                    "mode",
+                    "total_tax_krw",
+                    "balance_krw",
+                    "vehicle_type",
+                    "displacement_cc",
+                    "annual_total_krw",
+                    "january_prepay_krw",
+                    "basis_year"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "kind": { "label": "Kind", "format": "text" },
+                    "label": { "label": "Label", "format": "text" },
+                    "monthly_gross_krw": { "label": "Gross/mo", "format": "number" },
+                    "dependents": { "label": "Dependents", "format": "number" },
+                    "tax_free_meal_krw": { "label": "Tax-free meal", "format": "number" },
+                    "pension_krw": { "label": "Pension", "format": "number" },
+                    "health_krw": { "label": "Health", "format": "number" },
+                    "long_term_care_krw": { "label": "LTC", "format": "number" },
+                    "employment_krw": { "label": "Employment", "format": "number" },
+                    "insurance_total_krw": { "label": "Insurance total", "format": "number" },
+                    "income_tax_monthly_krw": { "label": "Income tax/mo", "format": "number" },
+                    "local_tax_monthly_krw": { "label": "Local tax/mo", "format": "number" },
+                    "total_deduction_monthly_krw": { "label": "Total deduction/mo", "format": "number" },
+                    "net_monthly_krw": { "label": "Net/mo", "format": "number" },
+                    "net_annual_krw": { "label": "Net/yr", "format": "number" },
+                    "mode": { "label": "Tax mode", "format": "text" },
+                    "total_tax_krw": { "label": "Total tax", "format": "number" },
+                    "balance_krw": { "label": "Balance", "format": "number" },
+                    "vehicle_type": { "label": "Vehicle", "format": "text" },
+                    "displacement_cc": { "label": "Displacement (cc)", "format": "number" },
+                    "annual_total_krw": { "label": "Car tax/yr", "format": "number" },
+                    "january_prepay_krw": { "label": "Jan prepay", "format": "number" },
+                    "basis_year": { "label": "Basis year", "format": "number" }
+                }
+            }
+        },
+        "digest": {
+            "title": "Deadline digest",
+            "description": "One row per digest run with urgency buckets.",
+            "transformation": {
+                "fields": [
+                    "kind",
+                    "as_of",
+                    "period_days",
+                    "total",
+                    "closing_within_7d",
+                    "closing_8_to_14d",
+                    "closing_15_to_30d",
+                    "rolling_no_deadline",
+                    "note",
+                    "next_action"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "kind": { "label": "Kind", "format": "text" },
+                    "as_of": { "label": "As of", "format": "text" },
+                    "period_days": { "label": "Period (days)", "format": "number" },
+                    "total": { "label": "Total items", "format": "number" },
+                    "closing_within_7d": { "label": "<=7d", "format": "object" },
+                    "closing_8_to_14d": { "label": "8-14d", "format": "object" },
+                    "closing_15_to_30d": { "label": "15-30d", "format": "object" },
+                    "rolling_no_deadline": { "label": "Rolling", "format": "object" },
+                    "note": { "label": "Note", "format": "text" },
+                    "next_action": { "label": "Next action", "format": "text" }
+                }
+            }
+        }
+    }
+}
