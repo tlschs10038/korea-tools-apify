@@ -2,7 +2,7 @@
 
 Runs one task per Actor run: Korean grant/contest deadlines, benefit matching,
 net salary (single or batch), income tax, or car tax. Results are written to
-the default dataset, one row per result.
+the default dataset, one row per result. This Actor is free to use, and input values are never written to the run log.
 """
 
 from __future__ import annotations
@@ -41,7 +41,7 @@ async def main() -> None:
         for index, unit in enumerate(plan, start=1):
             tool = unit["tool"]
             arguments = unit.get("arguments") or {}
-            Actor.log.info(f"[{index}/{len(plan)}] {tool} {arguments}")
+            Actor.log.info(f"[{index}/{len(plan)}] {tool}")  # Never log input values (salary, label, profile); use a pseudonym for labels.
             try:
                 result = await asyncio.to_thread(client.call_tool, tool, arguments)
             except KoreaToolsError as exc:
