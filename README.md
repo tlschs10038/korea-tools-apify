@@ -1,6 +1,6 @@
 # Korea Tools — Grant Deadlines & Salary/Tax Calculators
 
-**Korean grant, contest and scholarship deadlines — plus 2026 net salary (take-home pay), income tax and automobile tax calculators — in one Actor, as clean JSON rows.**
+**Korean grant, contest and scholarship deadlines — plus 2026 net salary (take-home pay), income tax and automobile tax calculators — in one Actor, as clean JSON rows. Free to use — no per-run or per-result Actor charge.**
 
 Built for people who deal with Korea from outside or at scale: HR and payroll teams with Korean staff, relocation and immigration consultants, researchers and students applying for Korean funding, and AI agents that need reliable Korea-specific numbers. Choose one **task**, run the Actor, and read flat rows from the dataset (CSV, Excel, JSON, API).
 
@@ -24,7 +24,7 @@ All date calculations use **Asia/Seoul (KST)**.
 
 ## Input
 
-Only fields for the selected task are used.
+Only fields for the selected task are used. **Privacy: input values are not written to the run log (only the tool name and progress are logged). Use a pseudonym (e.g. Employee A) or employee code for labels — never a real name or other identifying details, because labels are copied to the output dataset.**
 
 | Field | Type | Used by | Description |
 | --- | --- | --- | --- |
@@ -42,8 +42,8 @@ Only fields for the selected task are used.
 | `monthly_gross_krw` | number | net_salary | Monthly gross pay in KRW (single calculation) |
 | `dependents` | integer | net_salary, income_tax (year_end) | Dependents including yourself (default 1) |
 | `tax_free_meal_krw` | number 0–200000 | net_salary | Monthly tax-free meal allowance (default 0) |
-| `label` | string | net_salary | Copied to the output row |
-| `salary_batch` | array of objects | net_salary | Batch instead of `monthly_gross_krw`: `[{ "label", "monthly_gross_krw", "dependents", "tax_free_meal_krw" }]`, up to 500 rows |
+| `label` | string | net_salary | Copied to the output row. **Use a pseudonym (e.g. Employee A) or employee code — never a real name** |
+| `salary_batch` | array of objects | net_salary | Batch instead of `monthly_gross_krw`: `[{ "label", "monthly_gross_krw", "dependents", "tax_free_meal_krw" }]`, up to 500 rows. **Use pseudonyms (e.g. Employee A) or employee codes for labels — never real names** |
 | `income_tax_mode` | string | income_tax | `year_end` or `comprehensive` |
 | `annual_gross_krw` | number | income_tax (year_end) | Annual gross salary in KRW |
 | `taxable_income_krw` | number | income_tax (comprehensive) | Tax base **after deductions** (not total income) |
@@ -199,25 +199,25 @@ Every row has a `kind` field (`deadline`, `benefit_match`, `deadline_digest`, `n
 - **AI agents & automations** — call the Actor from Apify MCP, Make, Zapier or n8n to answer Korea-specific questions with structured JSON.
 - **Anyone filing or checking Korean taxes** — estimate year-end settlement or comprehensive income tax and the balance still due.
 
-## Pricing
+## Pricing — Free
 
-This Actor uses **pay-per-event** pricing:
+This Actor is **free to use**. There is no per-run, per-result or per-event Actor charge:
 
-- **$0.005 per result row** written to the dataset (primary event: `apify-default-dataset-item`).
-- **$0.00005 per run start** (Apify's default `apify-actor-start` event; the first 5 seconds of compute are free).
+- **Result rows** written to the dataset — free, however many rows a run saves.
+- **Run start** — free. Standard Apify platform usage for your own runs may still apply.
 
 Examples:
 
-| Run | Rows | Cost |
+| Run | Rows | Actor cost |
 | --- | --- | --- |
-| One net salary or income tax calculation | 1 | $0.005 |
-| Car tax calculation | 1 | $0.005 |
-| Deadline search, 10 items | 10 | $0.05 |
-| Deadline search, 20 items (default) | 20 | $0.10 |
-| Deadline digest | 1 | $0.005 |
-| Salary batch, 100 rows | 100 | $0.50 |
+| One net salary or income tax calculation | 1 | Free |
+| Car tax calculation | 1 | Free |
+| Deadline search, 10 items | 10 | Free |
+| Deadline search, 20 items (default) | 20 | Free |
+| Deadline digest | 1 | Free |
+| Salary batch, 100 rows | 100 | Free |
 
-No matches means no result rows and no per-row charge — you only pay the $0.00005 run start. The Apify **Free plan** includes $5 of usage each month, enough for roughly 1,000 result rows if spent on this Actor. Users on paid Apify plans get Store discounts automatically.
+No matches means no result rows — and still no Actor charge. Because this Actor is free, any Apify plan usage you spend on it only needs to cover your standard platform usage for running it.
 
 ## FAQ
 
