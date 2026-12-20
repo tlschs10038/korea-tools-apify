@@ -1,7 +1,7 @@
 {
     "$schema": "https://apify.com/schemas/v1/input.ide.json",
     "title": "Korea Tools input",
-    "description": "Pick one task, fill in the fields it needs, and run. Only the fields used by the selected task are applied; the other sections are ignored.",
+    "description": "Pick one task, fill in the fields it needs, and run. This Actor is free to use. Input values are not written to the run log; use a pseudonym (e.g. Employee A) or employee code for labels, never a real name. Only the fields used by the selected task are applied; the other sections are ignored.",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
@@ -129,7 +129,7 @@
             "prefill": 4000000,
             "unit": "KRW",
             "sectionCaption": "3. Salary & tax calculators",
-            "sectionDescription": "Used when task is net_salary, income_tax or car_tax. Amounts are in Korean won (KRW)."
+            "sectionDescription": "Used when task is net_salary, income_tax or car_tax. This Actor is free to use, and input values are not written to the run log. Use pseudonyms (e.g. Employee A) or employee codes for labels — never real names. Amounts are in Korean won (KRW)."
         },
         "dependents": {
             "title": "Dependents (including yourself)",
@@ -151,16 +151,16 @@
             "unit": "KRW"
         },
         "label": {
-            "title": "Row label",
+            "title": "Row label (pseudonym only — no real names)",
             "type": "string",
-            "description": "Optional label copied to the output row (e.g. an employee code) for single net_salary runs.",
+            "description": "Optional pseudonym label copied to the output row. WARNING: use a pseudonym (e.g. Employee A) or an employee code — never a real name or other identifying details, because the label is copied to the output dataset for single net_salary runs.",
             "editor": "textfield",
             "prefill": "Sample employee"
         },
         "salary_batch": {
-            "title": "Salary batch (optional)",
+            "title": "Salary batch (optional; pseudonym labels only — no real names)",
             "type": "array",
-            "description": "For task = net_salary: a list of rows to calculate instead of monthly_gross_krw. Each row needs monthly_gross_krw and may include label, dependents and tax_free_meal_krw. Up to 500 rows.",
+            "description": "For task = net_salary: a list of rows to calculate instead of monthly_gross_krw. WARNING: use pseudonyms (e.g. Employee A) or employee codes for row labels — never real names or other identifying details, because labels are copied to the output dataset. Each row needs monthly_gross_krw and may include label, dependents and tax_free_meal_krw. Up to 500 rows.",
             "editor": "json",
             "items": {
                 "type": "object"
