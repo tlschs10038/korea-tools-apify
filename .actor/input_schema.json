@@ -40,7 +40,7 @@
         "category": {
             "title": "Category",
             "type": "string",
-            "description": "Filter by category, e.g. grants, research, ai-credits, cloud, dev-tools, oss, credits. Optional. Used by deadlines.",
+            "description": "Filter by category, e.g. grants, research, ai-credits, cloud, dev-tools, credits. Optional. Used by deadlines.",
             "editor": "textfield",
             "prefill": "grants",
             "sectionCaption": "2. Deadlines & benefit matching",

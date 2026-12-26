@@ -22,7 +22,7 @@
             },
             "category": {
                 "type": "string",
-                "description": "Category of the item, e.g. grants, research, ai-credits, cloud, dev-tools, oss, credits."
+                "description": "Category of the item, e.g. grants, research, ai-credits, cloud, dev-tools, credits."
             },
             "deadline": {
                 "type": ["string", "null"],

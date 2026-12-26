@@ -30,7 +30,7 @@ Only fields for the selected task are used. **Privacy: input values are not writ
 | --- | --- | --- | --- |
 | `task` | string (select) | all | `deadlines` (default), `deadline_digest`, `benefit_match`, `net_salary`, `income_tax`, `car_tax` |
 | `keyword` | string | deadlines, deadline_digest | Keyword in title, organizer or eligibility (e.g. 장학금, AI) |
-| `category` | string | deadlines | `grants`, `research`, `ai-credits`, `cloud`, `dev-tools`, `oss`, `credits` |
+| `category` | string | deadlines | `grants`, `research`, `ai-credits`, `cloud`, `dev-tools`, `credits` |
 | `within_days` | integer 0–365 | deadlines, benefit_match | Only items closing within N days (excludes rolling items) |
 | `include_rolling` | boolean | deadlines | Include items without a deadline (default `true`) |
 | `limit` | integer | deadlines (1–50, default 20), benefit_match (1–30, default 10) | Max result rows |
